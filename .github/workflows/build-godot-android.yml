@@ -8,10 +8,12 @@ on:
     paths:
       - "godot/**"
       - ".github/workflows/build-godot-android.yml"
+    tags:
+      - "v*"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   GODOT_VERSION: "4.3"
@@ -129,3 +131,29 @@ jobs:
           path: build/${{ env.APK_NAME }}
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK_PATH="${GITHUB_WORKSPACE}/build/${APK_NAME}"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            TITLE="Mallorca Climb ${TAG}"
+          else
+            TAG="latest-debug"
+            TITLE="Mallorca Climb — Latest Android Debug APK"
+          fi
+
+          NOTES="Godot 4.3 Android ARM64 debug APK built from commit \`${SHORT_SHA}\` (workflow run #${GITHUB_RUN_NUMBER})."
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${APK_PATH}" --clobber
+            gh release edit "${TAG}" --title "${TITLE}" --notes "${NOTES}"
+          else
+            gh release create "${TAG}" "${APK_PATH}" \
+              --target "${GITHUB_SHA}" \
+              --title "${TITLE}" \
+              --notes "${NOTES}"
+          fi

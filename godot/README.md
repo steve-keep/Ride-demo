@@ -21,10 +21,10 @@ A standalone, code-driven Godot 4 prototype inside `godot/` featuring a sunlit M
 No local Godot install is required to get a testable Android APK:
 
 1. Push this repository to GitHub (the workflow lives at `.github/workflows/build-godot-android.yml`).
-2. Open the **Actions** tab on GitHub — the **Build Godot 4 Android APK** workflow runs automatically on pushes to `main`/`master` touching `godot/**`, or you can click **Run workflow** manually.
-3. Once green, download the **`mallorca-climb-spike-apk`** artifact zip, extract `mallorca-climb-spike.apk`, and install it on your Android ARM64 phone.
+2. Open the **Actions** tab on GitHub — the **Build Godot 4 Android APK** workflow runs automatically on pushes to `main`/`master` touching `godot/**`, on `v*` tags, or manually via **Run workflow**.
+3. Once green, download `mallorca-climb-spike.apk` directly from the repo's **Releases** page (updated under the `latest-debug` release, or your pushed `v*` tag), or grab the zipped **`mallorca-climb-spike-apk`** artifact from the workflow run summary.
 
-The workflow installs Godot 4.3-stable, its Android export templates (cached between runs), JDK 17, Android SDK 34, and generates a debug keystore automatically — zero repository secrets required.
+The workflow installs Godot 4.3-stable, its Android export templates (cached between runs), JDK 17, Android SDK 34, and generates a debug keystore automatically — zero repository secrets required. (If your org blocks default write tokens, enable **Settings → Actions → General → Workflow permissions → Read and write permissions**.)
 
 ## Manual Godot Editor Setup & Verification
 
